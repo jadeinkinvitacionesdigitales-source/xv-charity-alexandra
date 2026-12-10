@@ -57,6 +57,13 @@
         "texto": "Como un hermoso milagro de Dios, llegaste a nuestras vidas para llenarlas de amor y alegría. Hoy tenemos el inmenso privilegio de celebrar tus XV años bajo la majestuosidad de una noche iluminada por las estrellas."
       },
       {
+        "tipo": "galeria",
+        "titulo": "Momentos",
+        "fotos": [
+          "media/foto-2.jpg"
+        ]
+      },
+      {
         "tipo": "calendario"
       },
       {
@@ -95,6 +102,14 @@
         "tipo": "obsequios",
         "titulo": "Lluvia de sobres",
         "texto": "Tu presencia es nuestro mejor regalo. Si deseas tener un detalle conmigo, habrá un buzón para la lluvia de sobres."
+      },
+      {
+        "tipo": "galeria",
+        "titulo": "Un poco más de mí",
+        "fotos": [
+          "media/foto-3.jpg",
+          "media/foto-4.jpg"
+        ]
       },
       {
         "tipo": "rsvp"
