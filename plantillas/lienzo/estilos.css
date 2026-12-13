@@ -739,3 +739,339 @@ body .tarjeta.tarjeta-entrada {
 }
 
 :root { --velo-rgb: 11, 26, 62; }
+
+/* ---------- Decoración de Charity (elementos/ → media/) ---------- */
+/* Rutas desde plantillas/lienzo/estilos.css hacia media/. Las imágenes son PNG con fondo transparente. */
+
+/* Quitar el anillo sobre "Con la bendición de…" */
+.sec-padres::before { display: none; }
+
+/* Nombre dorado, día y fecha arriba de los padres */
+.sec-padres p.nombre-destacado {
+  font-family: var(--f-script);
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #d9b25f;
+  text-shadow: 0 1px 10px rgba(201, 160, 80, .35);
+  margin: 0 0 14px;
+}
+.sec-padres p.dia-destacado {
+  font-family: var(--f-titulo);
+  font-size: 30px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto);
+  margin: 0;
+}
+.sec-padres p.fecha-destacada {
+  font-family: var(--f-titulo);
+  font-size: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto);
+  margin: 6px 0 40px;
+}
+
+/* Nombre de la quinceañera como imagen dorada, después de los padres */
+.sec-padres .nombre-imagen { display: block; width: min(94%, 380px); height: auto; margin: 26px auto 4px; }
+
+/* Quitar el bloque vacío de 134 px bajo "Con la bendición…" y el espacio sobrante debajo de los padres */
+.sec-padres .sec-titulo::after { display: none; }
+
+/* Título de los padres en mayúsculas y letra normal, un poco más arriba */
+.sec-padres { padding-top: 34px; }
+.sec-padres .sec-titulo { text-transform: none; letter-spacing: 0; font-size: 22px; line-height: 1.35; }
+.sec-padres { padding-bottom: 8px; }
+
+/* Padres más chicos y sin el espacio vacío debajo */
+.sec-padres .lista li { font-size: 21px; line-height: 1.3; }
+.sec-padres .lista li:nth-child(odd):not(:last-child)::after { font-size: 15px; }
+.sec-padres .lista li:nth-child(even) { margin-bottom: 16px; }
+.sec-padres .lista { margin-bottom: 0; }
+
+/* Estrellas doradas en la cuenta regresiva, en las esquinas superior izquierda e inferior derecha */
+.sec-cuenta_regresiva { position: relative; overflow: hidden; }
+.sec-cuenta_regresiva > * { position: relative; z-index: 1; }
+/* Estrellas arriba a la izquierda y a la derecha (espejo), recortadas en las esquinas como en el ejemplo */
+.sec-cuenta_regresiva::before,
+.sec-cuenta_regresiva::after {
+  content: "";
+  position: absolute;
+  top: -92px;
+  z-index: 0;
+  width: 50%;
+  height: 250px;
+  pointer-events: none;
+  background: url("../../media/estrellas-1.png") center / contain no-repeat;
+}
+.sec-cuenta_regresiva::before {
+  left: -26%;
+  background-image: url("../../media/estrellas-2.png");
+}
+.sec-cuenta_regresiva::after {
+  right: -26%;
+  background-image: url("../../media/estrellas-2.png");
+  transform: scaleX(-1);
+}
+/* Adorno dorado bajo los números y sin el corazón detrás de los segundos */
+.cuenta-regresiva { flex-wrap: wrap; }
+.cuenta-regresiva::after {
+  content: "";
+  flex: 0 0 100%;
+  height: 52px;
+  margin-top: 18px;
+  background: url("../../media/ornamento-dorado.png") center / contain no-repeat;
+}
+.cuenta-regresiva div:last-child span::before { display: none; }
+
+/* Dress code: la imagen ya trae el texto, así que se quitan el título y el código de texto */
+#sec-vestimenta > .sec-titulo, #sec-vestimenta .vestimenta-codigo { display: none; }
+/* Flores de las esquinas (sin fondo, se cortan en el borde) */
+#sec-vestimenta { position: relative; overflow: hidden; }
+#sec-vestimenta > * { z-index: 1; }
+#sec-vestimenta::before,
+#sec-vestimenta.sec-vestimenta::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none no-repeat;
+  background-size: auto 100%;
+  box-shadow: none;
+  -webkit-mask: none;
+  mask: none;
+  transform: none;
+  pointer-events: none;
+  z-index: 0;
+}
+#sec-vestimenta::before { left: -10px; background-image: url("../../media/flor-izquierda.png"); background-position: left top; }
+#sec-vestimenta.sec-vestimenta::after { left: auto; right: -10px; background-image: url("../../media/flor-derecha.png"); background-position: right bottom; }
+#sec-vestimenta { padding-left: 14px; padding-right: 14px; }
+#sec-vestimenta .vestimenta-ilustracion { display: block; width: calc(100% + 44px); max-width: none; height: auto; margin: 0 -22px 22px; }
+
+/* Color prohibido en el centro, con una señal de prohibido encima */
+#sec-vestimenta .paleta { text-align: center; }
+#sec-vestimenta .paleta-colores { display: flex; justify-content: center; width: 100%; max-width: none; list-style: none; margin: 0; padding: 0; }
+#sec-vestimenta .paleta-colores li { display: flex; flex-direction: column; align-items: center; }
+#sec-vestimenta .paleta-circulo { position: relative; display: block; width: 58px; height: 58px; margin: 14px auto 8px; }
+#sec-vestimenta .paleta-circulo::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 5px solid #e02424;
+  box-sizing: border-box;
+}
+#sec-vestimenta .paleta-circulo::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 4px;
+  background: #e02424;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  z-index: 1;
+}
+#sec-vestimenta .paleta-nombre { font-size: 14px; }
+
+/* Celebración: ramas plateadas a los lados */
+#sec-lugares { position: relative; }
+#sec-lugares::before,
+#sec-lugares::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: 0;
+}
+#sec-lugares::before { left: -6px; background-image: url("../../media/rama-izquierda.png"); background-position: left center; }
+#sec-lugares::after { right: -6px; background-image: url("../../media/rama-derecha.png"); background-position: right center; }
+#sec-lugares > * { position: relative; z-index: 1; }
+
+/* Quitar el adorno sobre "Celebración" */
+.sec-lugares .sec-titulo::after { display: none; }
+
+/* Divisor dorado entre "Lluvia de sobres" y el texto; sin el icono de regalo */
+.sec-obsequios > .icono-regalo { display: none; }
+.sec-obsequios .sec-titulo::after {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 46px;
+  margin: 8px auto 14px;
+  background: url("../../media/divisor.png") center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  border: 0;
+  opacity: 1;
+}
+
+/* Marco dorado sobre la foto de la portada */
+.sec-portada .hero-foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("../../media/marco-dorado.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Primera galería: sin título, foto dentro del marco dorado y luna debajo */
+#sec-galeria > .sec-titulo { display: none; }
+#sec-galeria .galeria-fotos {
+  position: relative;
+  box-sizing: border-box;
+  width: 104%;
+  max-width: 440px;
+  aspect-ratio: 600 / 796;
+  margin: 0 auto;
+  padding: 22.5% 19% 24%;
+  background: url("../../media/marco-foto.png") center / 100% 100% no-repeat;
+}
+#sec-galeria .galeria-fotos > *,
+#sec-galeria .galeria-fotos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-mask: none;
+  mask: none;
+}
+#sec-galeria { position: relative; }
+#sec-galeria::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  bottom: -18px;
+  width: 150px;
+  height: 150px;
+  background: url("../../media/luna-dorada.png") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Segunda galería: sin título ni flor; cada foto dentro del marco redondo, en grande */
+#sec-galeria-2 > .sec-titulo { display: none; }
+#sec-galeria-2 .galeria-fotos { display: block; position: relative; }
+/* Luna girada, debajo del marco oval a la derecha */
+#sec-galeria-2 .galeria-fotos::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -70px;
+  width: 120px;
+  height: 124px;
+  background: url("../../media/luna-girada.png") center / contain no-repeat;
+  pointer-events: none;
+}
+#sec-galeria-2 .galeria-fotos > * {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(100% + 64px);
+  margin: 0 -32px 26px;
+  aspect-ratio: 768 / 1024;
+  padding: 31.7% 19.3% 22.9%;
+  overflow: visible;
+  border-radius: 0;
+  background: url("../../media/marco-oval.png") center / 100% 100% no-repeat;
+}
+#sec-galeria-2 .galeria-fotos > * img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  clip-path: ellipse(50% 50% at 50% 50%);
+  display: block;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* Las fotos ya vienen ovaladas dentro del marco (elementos/oval-*.png): se muestran a todo el ancho */
+#sec-galeria-2 .galeria-fotos > img {
+  aspect-ratio: auto;
+  width: calc(100% + 40px);
+  height: auto;
+  margin: 0 -20px 22px;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* Cierre: foto azul dentro del marco rectangular dorado; sin el adorno bajo el título */
+#sec-cierre::after, #sec-cierre .sec-titulo::after { display: none; }
+#sec-cierre .cierre-foto { margin: 0 0 22px; }
+#sec-cierre .cierre-foto img {
+  display: block;
+  width: min(124%, 500px);
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0 0 0 50%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  background: none;
+}
+
+/* Confirmación: sin título ni formulario; el sobre grande y un botón dentro del recuadro blanco */
+#sec-rsvp { position: relative; }
+#sec-rsvp > .sec-titulo, #sec-rsvp .aviso-rsvp { display: none; }
+#sec-rsvp::before {
+  width: min(124%, 520px);
+  height: auto;
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  margin: -12px 0 0 50%;
+  transform: translateX(-50%);
+  background-size: contain;
+}
+#sec-rsvp .rsvp-caja { margin-top: calc(-42% - 22px);position: relative; text-align: center; }
+#sec-rsvp .rsvp-caja .boton {
+  display: block;
+  width: 64%;
+  margin: 0 auto;
+  padding: 0;
+  height: 56px;
+  line-height: 56px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #1d3a66;
+  font-family: var(--f-script, cursive);
+  font-size: 24px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  white-space: nowrap;
+}
+#sec-rsvp .rsvp-caja .boton:hover { transform: none; box-shadow: none; }
+
+/* Calendario: sin monograma, sin la línea bajo el título y sin el botón de iPhone/Outlook */
+#sec-calendario .sec-titulo::after { display: none; }
+#sec-calendario a[download] { display: none; }
+
+/* Sobre dorado antes de "Confirma tu asistencia" */
+.sec-rsvp::before {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 200px;
+  max-width: 70%;
+  margin: 0 auto 14px;
+  background: url("../../media/sobre.png") center / contain no-repeat;
+}
+

@@ -50,11 +50,20 @@
         "items": [
           "Luis Antonio Platero Pineda",
           "Thamara Zuleika Romero Arjona"
-        ]
+        ],
+        "nombre_destacado": "Charity Alexandra",
+        "dia_destacado": "Sábado",
+        "fecha_destacada": "16 de enero de 2027",
+        "nombre_imagen": "media/nombre-charity.png"
       },
       {
         "tipo": "invitacion",
         "texto": "Como un hermoso milagro de Dios, llegaste a nuestras vidas para llenarlas de amor y alegría. Hoy tenemos el inmenso privilegio de celebrar tus XV años bajo la majestuosidad de una noche iluminada por las estrellas."
+      },
+      {
+        "tipo": "cuenta_regresiva",
+        "titulo": "Faltan",
+        "subtitulo": "para mi gran noche"
       },
       {
         "tipo": "galeria",
@@ -64,12 +73,8 @@
         ]
       },
       {
-        "tipo": "calendario"
-      },
-      {
-        "tipo": "cuenta_regresiva",
-        "titulo": "Faltan",
-        "subtitulo": "para mi gran noche"
+        "tipo": "calendario",
+        "monograma": false
       },
       {
         "tipo": "lugares",
@@ -87,7 +92,7 @@
       {
         "tipo": "vestimenta",
         "titulo": "Dress Code",
-        "ilustracion": "media/ICO-019.webp",
+        "ilustracion": "media/dress-code.png",
         "codigo": "Formal",
         "nota": "Por favor no usar color azul.",
         "paleta_titulo": "Color reservado",
@@ -107,18 +112,19 @@
         "tipo": "galeria",
         "titulo": "Un poco más de mí",
         "fotos": [
-          "media/foto-3.jpg",
-          "media/foto-4.jpg"
+          "media/oval-foto-3.png"
         ]
       },
       {
-        "tipo": "rsvp"
+        "tipo": "rsvp",
+        "solo_whatsapp": true,
+        "texto_boton": "Confirmar asistencia"
       },
       {
         "tipo": "cierre",
-        "titulo": "¡Te espero!",
-        "texto": "Gracias por ser parte de este recuerdo tan lindo que me acompañará por siempre."
+        "foto": "media/cuadro-azul.png"
       }
-    ]
+    ],
+    "css_extra": "estilo-extra.css"
   }
 }

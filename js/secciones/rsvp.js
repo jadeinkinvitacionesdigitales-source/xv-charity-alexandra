@@ -7,6 +7,14 @@ let contador = 0;
 
 export default function rsvp(sec, ctx) {
   const ev = ctx.evento;
+  // Opción: solo un botón que abre WhatsApp con el contacto (sin formulario ni título)
+  if (sec.solo_whatsapp) {
+    const contactoSolo = String(ctx.config.contacto_whatsapp || '').replace(/[^\d+]/g, '');
+    return crear('section', {}, contactoSolo
+      ? crear('div', { clase: 'rsvp-caja' },
+          crear('a', { clase: 'boton', href: enlaceWhatsApp(contactoSolo, `Hola, quiero confirmar mi asistencia a ${ev.titulo}.`), target: '_blank', rel: 'noopener' }, sec.texto_boton || 'Confirmar asistencia'))
+      : null);
+  }
   const n = ctx.config.nombres || {};
   const anfitriones = [n.principal, n.secundario].filter(Boolean).join(' y ') || ev.titulo;
   const caja = crear('div', { clase: 'rsvp-caja', tabindex: '-1' });
