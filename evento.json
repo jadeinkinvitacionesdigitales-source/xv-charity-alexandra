@@ -27,7 +27,8 @@
       "texto": "Montserrat"
     },
     "adornos": {
-      "fondo": "media/marco-joyas.jpg"
+      "fondo": "media/marco-joyas.jpg",
+      "esquina": "media/sin-adorno.png"
     },
     "contacto_whatsapp": "+507 66141153",
     "compartir": {
