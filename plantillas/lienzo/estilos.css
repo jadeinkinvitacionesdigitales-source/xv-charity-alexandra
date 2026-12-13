@@ -1063,6 +1063,50 @@ body .tarjeta.tarjeta-entrada {
 }
 #sec-rsvp .rsvp-caja .boton:hover { transform: none; box-shadow: none; }
 
+/* Copos de nieve/hielo casi transparentes cayendo sobre toda la invitación (solo CSS) */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  top: -180px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.75) 1.6px, transparent 2.6px),
+    radial-gradient(circle, rgba(230,245,255,.6) 2.2px, transparent 3.2px),
+    radial-gradient(circle, rgba(255,255,255,.5) 1.2px, transparent 2.2px);
+  background-size: 137px 173px, 211px 173px, 97px 173px;
+  background-position: 0 0, 60px 90px, 30px 40px;
+  background-repeat: repeat;
+  animation: copos-caen 12s linear infinite;
+}
+body::after {
+  background-position: 70px 20px, 150px 120px, 10px 70px;
+  animation-duration: 19s;
+  animation-delay: -7s;
+  opacity: .8;
+}
+@keyframes copos-caen {
+  from { transform: translateY(0); }
+  to { transform: translateY(173px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
+
+/* Portada: el nombre "Charity" es la imagen dorada (el apellido sigue como texto) */
+.tarjeta-nombres .nombre {
+  display: block;
+  width: min(92%, 340px);
+  height: 113px;
+  margin: 0 auto;
+  font-size: 0;
+  line-height: 0;
+  background: url("../../media/nombre-portada.png") center / contain no-repeat;
+}
+
 /* Calendario: sin monograma, sin la línea bajo el título y sin el botón de iPhone/Outlook */
 #sec-calendario .sec-titulo::after { display: none; }
 #sec-calendario a[download] { display: none; }
