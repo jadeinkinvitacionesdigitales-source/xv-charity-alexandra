@@ -1107,6 +1107,11 @@ body::after {
   background: url("../../media/nombre-portada.png") center / contain no-repeat;
 }
 
+/* Pase personal (enlace con ?n=Nombre&p=N) encima del botón de confirmar */
+#sec-rsvp .pase-rsvp { text-align: center; margin: 0 auto 18px; }
+#sec-rsvp .pase-rsvp-nombre { font-family: var(--f-titulo); font-size: 26px; margin: 0 0 6px; }
+#sec-rsvp .pase-rsvp-puestos { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin: 0; opacity: .85; }
+
 /* Calendario: sin monograma, sin la línea bajo el título y sin el botón de iPhone/Outlook */
 #sec-calendario .sec-titulo::after { display: none; }
 #sec-calendario a[download] { display: none; }

@@ -10,9 +10,21 @@ export default function rsvp(sec, ctx) {
   // Opción: solo un botón que abre WhatsApp con el contacto (sin formulario ni título)
   if (sec.solo_whatsapp) {
     const contactoSolo = String(ctx.config.contacto_whatsapp || '').replace(/[^\d+]/g, '');
-    return crear('section', {}, contactoSolo
+    // Enlace personal (?n=Nombre&p=N): muestra el puesto reservado y lo incluye en el mensaje
+    const params = new URLSearchParams(location.search);
+    const nombreInvitado = (params.get('n') || '').trim().slice(0, 120);
+    const puestosInvitado = Math.min(20, parseInt(params.get('p'), 10) || 0);
+    const pase = nombreInvitado || puestosInvitado
+      ? crear('div', { clase: 'pase-rsvp' },
+          crear('p', { clase: 'pase-rsvp-nombre' }, nombreInvitado || 'Nuestro invitado'),
+          puestosInvitado ? crear('p', { clase: 'pase-rsvp-puestos' }, `${puestosInvitado} ${puestosInvitado === 1 ? 'puesto reservado' : 'puestos reservados'}`) : null)
+      : null;
+    let mensaje = `Hola, quiero confirmar mi asistencia a ${ev.titulo}.`;
+    if (nombreInvitado) mensaje += ` Invitado: ${nombreInvitado}.`;
+    if (puestosInvitado) mensaje += ` Puestos: ${puestosInvitado}.`;
+    return crear('section', {}, pase, contactoSolo
       ? crear('div', { clase: 'rsvp-caja' },
-          crear('a', { clase: 'boton', href: enlaceWhatsApp(contactoSolo, `Hola, quiero confirmar mi asistencia a ${ev.titulo}.`), target: '_blank', rel: 'noopener' }, sec.texto_boton || 'Confirmar asistencia'))
+          crear('a', { clase: 'boton', href: enlaceWhatsApp(contactoSolo, mensaje), target: '_blank', rel: 'noopener' }, sec.texto_boton || 'Confirmar asistencia'))
       : null);
   }
   const n = ctx.config.nombres || {};
