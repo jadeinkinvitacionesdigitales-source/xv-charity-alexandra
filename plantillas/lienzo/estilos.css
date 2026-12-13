@@ -921,6 +921,9 @@ body .tarjeta.tarjeta-entrada {
   opacity: 1;
 }
 
+/* Portada: sin la inicial "C" sobre la foto */
+.sec-portada .sello, .sec-portada .sello-letras { display: none; }
+
 /* Marco dorado sobre la foto de la portada */
 .sec-portada .hero-foto::before {
   content: "";
