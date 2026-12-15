@@ -24,6 +24,7 @@ export default function rsvp(sec, ctx) {
     if (puestosInvitado) mensaje += ` Puestos: ${puestosInvitado}.`;
     return crear('section', {}, pase, contactoSolo
       ? crear('div', { clase: 'rsvp-caja' },
+          crear('p', { clase: 'rsvp-invita' }, sec.texto_invita || 'Toca para confirmar tu asistencia'),
           crear('a', { clase: 'boton', href: enlaceWhatsApp(contactoSolo, mensaje), target: '_blank', rel: 'noopener' }, sec.texto_boton || 'Confirmar asistencia'))
       : null);
   }
