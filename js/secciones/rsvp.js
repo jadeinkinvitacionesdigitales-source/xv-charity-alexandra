@@ -22,11 +22,15 @@ export default function rsvp(sec, ctx) {
     let mensaje = `Hola, quiero confirmar mi asistencia a ${ev.titulo}.`;
     if (nombreInvitado) mensaje += ` Invitado: ${nombreInvitado}.`;
     if (puestosInvitado) mensaje += ` Puestos: ${puestosInvitado}.`;
-    return crear('section', {}, pase, contactoSolo
-      ? crear('div', { clase: 'rsvp-caja' },
-          crear('p', { clase: 'rsvp-invita' }, sec.texto_invita || 'Toca para confirmar tu asistencia'),
-          crear('a', { clase: 'boton', href: enlaceWhatsApp(contactoSolo, mensaje), target: '_blank', rel: 'noopener' }, sec.texto_boton || 'Confirmar asistencia'))
-      : null);
+    // El pase va DESPUÉS del botón: el recuadro del sobre se posiciona sobre el sobre, y no debe moverse con el nombre
+    // Sobre = contenedor propio con su propia proporción; el botón va dentro del recuadro (porcentajes del sobre)
+    const sobre = crear('div', { clase: 'rsvp-sobre' },
+      contactoSolo
+        ? crear('div', { clase: 'rsvp-caja' },
+            crear('p', { clase: 'rsvp-invita' }, sec.texto_invita || 'Toca para confirmar tu asistencia'),
+            crear('a', { clase: 'boton', href: enlaceWhatsApp(contactoSolo, mensaje), target: '_blank', rel: 'noopener' }, sec.texto_boton || 'Confirmar asistencia'))
+        : null);
+    return crear('section', {}, sobre, pase);
   }
   const n = ctx.config.nombres || {};
   const anfitriones = [n.principal, n.secundario].filter(Boolean).join(' y ') || ev.titulo;

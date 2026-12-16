@@ -1120,6 +1120,26 @@ body::after {
   background: url("../../media/nombre-portada.png") center / contain no-repeat;
 }
 
+/* Sobre como contenedor propio: el botón se ubica con % del sobre, así no se mueve con el ancho de la pantalla */
+#sec-rsvp::before { display: none; }
+#sec-rsvp .rsvp-sobre {
+  position: relative;
+  width: min(124%, 520px);
+  aspect-ratio: 1 / 1;
+  margin: 0 0 0 50%;
+  transform: translateX(-50%);
+  background: url("../../media/sobre.png") center / contain no-repeat;
+}
+#sec-rsvp .rsvp-caja {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  width: 62%;
+  margin: 0;
+}
+#sec-rsvp .pase-rsvp { margin: 22px auto 0; }
+
 /* Pase personal (enlace con ?n=Nombre&p=N) encima del botón de confirmar */
 #sec-rsvp .pase-rsvp { text-align: center; margin: 0 auto 18px; }
 #sec-rsvp .pase-rsvp-nombre { font-family: var(--f-titulo); font-size: 26px; margin: 0 0 6px; }
